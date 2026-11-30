@@ -51,7 +51,7 @@ cd /home/pnb/BankersToolkit/source
   -Pkotlin.daemon.jvmargs="-Xmx1g -XX:+UseParallelGC" \
   :cmp-android:assembleDemoDebug
 ```
-Output APK: `cmp-android/build/outputs/apk/demo/debug/cmp-android-demo-debug.apk` (**45.1 MB**)
+Output APK: `cmp-android/build/outputs/apk/demo/debug/cmp-android-demo-debug.apk`
 
 ### Run Unit Tests
 ```bash
