@@ -17,9 +17,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -29,9 +31,12 @@ import kpt.core.designsystem.icon.AppIcons
 import kpt.core.designsystem.theme.spacing
 import kpt.core.ui.scaffold.KptScaffold
 import kpt.feature.profile.generated.resources.Res
+import kpt.feature.profile.generated.resources.screens_profile_home_link
 import kpt.feature.profile.generated.resources.screens_profile_local_message
 import kpt.feature.profile.generated.resources.screens_profile_local_title
 import org.jetbrains.compose.resources.stringResource
+
+private const val HOME_PAGE_URL = "https://tumesh007.github.io/"
 
 @Composable
 internal fun ProfileScreen(modifier: Modifier = Modifier) {
@@ -45,6 +50,7 @@ internal fun ProfileScreen(modifier: Modifier = Modifier) {
 @Composable
 internal fun ProfileScreenContent(modifier: Modifier = Modifier) {
     val sp = MaterialTheme.spacing
+    val uriHandler = LocalUriHandler.current
     KptScaffold(modifier = modifier) {
         Column(
             modifier = Modifier
@@ -75,6 +81,9 @@ internal fun ProfileScreenContent(modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    TextButton(onClick = { uriHandler.openUri(HOME_PAGE_URL) }) {
+                        Text(text = stringResource(Res.string.screens_profile_home_link))
+                    }
                 }
             }
         }
